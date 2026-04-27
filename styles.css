@@ -1,0 +1,268 @@
+﻿:root {
+  color-scheme: dark;
+  font-family: "Segoe UI", sans-serif;
+  --bg: #0a1022;
+  --panel: #101a34;
+  --panel-2: #0e1730;
+  --line: #2e4f86;
+  --text: #e4eeff;
+  --muted: #9bb0d6;
+  --neon-a: #45dbff;
+  --neon-b: #a268ff;
+  --neon-c: #34ff93;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 18% 16%, #173170 0%, transparent 30%),
+    radial-gradient(circle at 84% 86%, #3a1e66 0%, transparent 30%),
+    linear-gradient(160deg, #070d1d, #101a35);
+  color: var(--text);
+}
+
+.app {
+  width: min(99vw, 1500px);
+  margin: 6px auto;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #0d1530d9;
+  box-shadow: 0 20px 50px #020713, inset 0 0 0 1px #3d62a3;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-shadow: 0 0 16px #58d1ff44;
+}
+
+.header-controls {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+#headerMissionName {
+  margin: 0;
+  min-width: 220px;
+  text-align: center;
+  padding: 9px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #0d1b3d;
+  color: #dbe9ff;
+}
+
+.hud {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin: 10px 0 12px;
+  color: #c6d8fb;
+}
+
+.hud p {
+  margin: 0;
+}
+
+.mission-progress {
+  height: 10px;
+  border: 1px solid #3d5f9d;
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 0 0 12px;
+  background: #0b1530;
+}
+
+#missionProgressFill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--neon-a), var(--neon-b));
+  box-shadow: 0 0 12px #4fd0ff88;
+  transition: width 240ms ease;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 250px;
+  gap: 12px;
+  align-items: start;
+}
+
+.play-area,
+.mission-panel {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: linear-gradient(180deg, var(--panel), var(--panel-2));
+  padding: 10px;
+  box-shadow: inset 0 0 0 1px #375b9655;
+}
+
+.status {
+  margin: 0 0 8px;
+  color: #bed3ff;
+  min-height: 1.4rem;
+}
+
+.event-text {
+  margin: 0 0 8px;
+  min-height: 1.2rem;
+  color: #8ee9ff;
+  font-size: 0.92rem;
+  letter-spacing: 0.03em;
+  opacity: 0;
+  transform: translateY(-2px);
+  transition: opacity 200ms ease, transform 200ms ease;
+}
+
+.event-text.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+canvas {
+  width: min(84vh, calc(100vw - 340px));
+  max-width: none;
+  aspect-ratio: 1 / 1;
+  height: auto;
+  border: 1px solid #345c98;
+  border-radius: 10px;
+  background: #060d1f;
+  display: block;
+  box-shadow: 0 0 30px #3f7dff33;
+}
+
+.controls {
+  margin-top: 10px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+button {
+  border: 1px solid #456db5;
+  background: linear-gradient(180deg, #18305f, #12284e);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 8px 12px;
+  min-height: 40px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: linear-gradient(180deg, #244586, #18356c);
+  box-shadow: 0 0 14px #58d6ff44;
+}
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.dpad {
+  display: none;
+  margin-top: 12px;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+}
+
+.dpad button {
+  min-width: 74px;
+  min-height: 54px;
+}
+
+.hint {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.mission-panel h2 {
+  margin: 0 0 8px;
+  font-size: 1.06rem;
+}
+
+#missionObjective {
+  margin: 0 0 10px;
+  color: #c7d8f9;
+}
+
+.mission-list {
+  margin: 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 6px;
+  color: #9cb3dc;
+  font-size: 0.9rem;
+}
+
+.mission-list li.active {
+  color: #ffffff;
+  font-weight: 700;
+  text-shadow: 0 0 10px #71cbff55;
+}
+
+.mission-list li.done {
+  color: #67f5ad;
+}
+
+.credits {
+  text-align: center;
+  color: #8ea7d5;
+  font-size: 0.88rem;
+  margin: 0 0 12px;
+}
+
+.app.mobile-mode .dpad {
+  display: flex;
+}
+
+.app.mobile-mode canvas {
+  width: min(54vh, 96vw);
+}
+
+.app.mobile-mode .controls button,
+.app.mobile-mode .dpad button {
+  min-height: 56px;
+  font-size: 1rem;
+}
+
+@media (max-width: 960px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  canvas {
+    width: min(92vw, 72vh);
+  }
+
+  .dpad {
+    display: flex;
+  }
+}

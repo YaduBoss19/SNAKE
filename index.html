@@ -1,0 +1,75 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Snake Campaign</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app" id="appRoot">
+      <header class="topbar">
+        <h1>Snake Campaign</h1>
+        <div class="header-controls">
+          <button id="headerPrevMission" type="button" aria-label="Previous mission">&larr;</button>
+          <p id="headerMissionName">Mission 1</p>
+          <button id="headerNextMission" type="button" aria-label="Next mission">&rarr;</button>
+          <button id="headerStartSelected" type="button">Start Selected</button>
+          <label class="toggle">
+            <input id="wrapToggle" type="checkbox" />
+            Wrap
+          </label>
+          <label class="toggle">
+            <input id="mobileModeToggle" type="checkbox" />
+            Mobile Mode
+          </label>
+        </div>
+      </header>
+
+      <section class="hud">
+        <p>Score: <span id="score">0</span></p>
+        <p>Best: <span id="bestScore">0</span></p>
+        <p>Mission: <span id="level">1</span></p>
+        <p>Goal: <span id="levelGoal">0/0</span></p>
+      </section>
+      <div class="mission-progress" aria-label="Mission progress">
+        <div id="missionProgressFill"></div>
+      </div>
+
+      <section class="layout">
+        <section class="play-area">
+          <p id="status" class="status">Press Start Selected to play</p>
+          <p id="eventText" class="event-text" aria-live="polite"></p>
+          <canvas id="board" width="520" height="520" aria-label="Snake board"></canvas>
+
+          <div class="controls">
+            <button id="startRestart" type="button">Restart</button>
+            <button id="pauseResume" type="button">Pause</button>
+          </div>
+
+          <div class="dpad" aria-label="Direction controls">
+            <button data-dir="up" type="button">Up</button>
+            <div class="row">
+              <button data-dir="left" type="button">Left</button>
+              <button data-dir="down" type="button">Down</button>
+              <button data-dir="right" type="button">Right</button>
+            </div>
+          </div>
+
+          <p class="hint">Arrow/WASD to move, Space to pause, Enter to restart selected mission.</p>
+        </section>
+
+        <aside class="mission-panel">
+          <h2 id="missionTitle">Mission 1</h2>
+          <p id="missionObjective">Objective</p>
+          <ol id="missionList" class="mission-list"></ol>
+        </aside>
+      </section>
+    </main>
+
+    <footer class="credits">All rights reserved for Yadukrishnan PP</footer>
+
+    <script src="./snakeLogic.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
